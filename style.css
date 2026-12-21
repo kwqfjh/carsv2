@@ -120,6 +120,23 @@ dd {
     flex-wrap: wrap;
     gap: 6px;
   }
+  header, .tabs {
+  color: #fff;
+}
+
+header h1:hover,
+header h1:focus {
+  color: #ffd166;
+}
+
+.tabs button:hover {
+  background: #2d629a;
+}
+
+.tabs button[aria-selected="true"] {
+  background: #fff;
+  color: #1b4a7a;
+}
 
   .tabs button {
     border: 1px solid #bcc6cc;
