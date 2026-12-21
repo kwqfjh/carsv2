@@ -92,8 +92,7 @@
         openTab(tab);
       });
 
-      // arrow keys move between tabs
-      tab.addEventListener('keydown', function (e) {
+        tab.addEventListener('keydown', function (e) {
         let step = 0;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') step = 1;
         if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') step = -1;
