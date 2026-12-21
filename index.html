@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside a petrol engine</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Inside a petrol engine</h1>
+    <p>Pick a part to see what it does. Most road cars have three or four cylinders working like this, taking it in turns.</p>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Engine parts">
+      <button role="tab" id="tab-piston" aria-controls="piston" aria-selected="true">Piston</button>
+      <button role="tab" id="tab-rod" aria-controls="rod" aria-selected="false" tabindex="-1">Connecting rod</button>
+      <button role="tab" id="tab-crank" aria-controls="crank" aria-selected="false" tabindex="-1">Crankshaft</button>
+      <button role="tab" id="tab-valves" aria-controls="valves" aria-selected="false" tabindex="-1">Valves</button>
+      <button role="tab" id="tab-cam" aria-controls="cam" aria-selected="false" tabindex="-1">Camshaft</button>
+      <button role="tab" id="tab-injector" aria-controls="injector" aria-selected="false" tabindex="-1">Fuel injector</button>
+      <button role="tab" id="tab-plug" aria-controls="plug" aria-selected="false" tabindex="-1">Spark plug</button>
+    </div>
+
+    <div class="panels">
+      <section role="tabpanel" id="piston" aria-labelledby="tab-piston">
+        <h2>Piston</h2>
+        <p>The piston is a short metal cylinder that slides up and down inside the bore. When the fuel and air mixture burns, the hot gas expands and pushes the piston down. This is where the engine does its useful work.</p>
+        <p>Rings around the top seal in the gas, help carry heat into the cylinder wall and control the oil film.</p>
+        <dl><dt>Usually made from</dt><dd>Aluminium alloy, because it is light and conducts heat well</dd></dl>
+      </section>
+
+      <section role="tabpanel" id="rod" aria-labelledby="tab-rod" hidden>
+        <h2>Connecting rod</h2>
+        <p>The connecting rod links the piston to the crankshaft. Its top end pivots on a pin inside the piston, and its bottom end goes round with the crankshaft.</p>
+        <p>It is repeatedly squashed and stretched, so it needs to be strong while staying as light as possible.</p>
+        <dl><dt>Usually made from</dt><dd>Forged or powder-forged steel</dd></dl>
+      </section>
+
+      <section role="tabpanel" id="crank" aria-labelledby="tab-crank" hidden>
+        <h2>Crankshaft</h2>
+        <p>The crankshaft turns the up and down motion of the pistons into rotation. That rotation goes through the gearbox to the wheels.</p>
+        <p>A heavy flywheel on one end stores energy and keeps it spinning smoothly between power strokes.</p>
+        <dl><dt>Usually made from</dt><dd>Forged steel or cast iron</dd></dl>
+      </section>
+
+      <section role="tabpanel" id="valves" aria-labelledby="tab-valves" hidden>
+        <h2>Valves</h2>
+        <p>Intake valves open to let air into the cylinder. Exhaust valves open to let burnt gases out. Both stay shut during compression and the power stroke so that pressure cannot escape.</p>
+        <p>Springs pull each valve closed again after it has been pushed open.</p>
+        <dl><dt>Usually made from</dt><dd>Heat-resistant steel alloys, especially on the exhaust side</dd></dl>
+      </section>
+
+      <section role="tabpanel" id="cam" aria-labelledby="tab-cam" hidden>
+        <h2>Camshaft</h2>
+        <p>The camshaft has egg-shaped lobes that push the valves open at the right moment. A belt or chain drives it from the crankshaft.</p>
+        <p>In a four-stroke engine it turns once for every two turns of the crankshaft.</p>
+        <dl><dt>Usually made from</dt><dd>Hardened cast iron or steel</dd></dl>
+      </section>
+
+      <section role="tabpanel" id="injector" aria-labelledby="tab-injector" hidden>
+        <h2>Fuel injector</h2>
+        <p>The injector is a small electrically controlled nozzle that sprays fuel as a fine mist, so it mixes and burns well. The engine control unit decides when it opens and for how long.</p>
+        <p>Port injectors spray into the intake passage. Direct injectors spray straight into the cylinder at much higher pressure.</p>
+        <dl><dt>Usually made from</dt><dd>Stainless steel with a plastic electrical connector</dd></dl>
+      </section>
+
+      <section role="tabpanel" id="plug" aria-labelledby="tab-plug" hidden>
+        <h2>Spark plug</h2>
+        <p>The spark plug makes a spark across a small gap, lighting the mixture just before the piston reaches the top of the compression stroke.</p>
+        <p>Diesel engines do not use one. Their air gets hot enough from compression to ignite the fuel.</p>
+        <dl><dt>Usually made from</dt><dd>A steel shell, ceramic insulator and hard-wearing metal electrodes</dd></dl>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function openTab(tab) {
+      tabs.forEach(function (t) {
+        const active = t === tab;
+        t.setAttribute('aria-selected', active);
+        t.tabIndex = active ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !active;
+      });
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        openTab(tab);
+      });
+
+      // arrow keys move between tabs
+      tab.addEventListener('keydown', function (e) {
+        let step = 0;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') step = 1;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') step = -1;
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        openTab(next);
+        next.focus();
+      });
+    });
+  </script>
+</body>
+</html>
