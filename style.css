@@ -34,13 +34,14 @@ header {
 
 header h1 {
   display: inline-block;
-  cursor: default;
+  cursor: pointer;
   transition: transform 0.2s, color 0.2s;
 }
 
-header h1:hover {
-  transform: scale(1.1);
-  color: #1f4e79;
+header h1:hover,
+header h1:focus {
+  transform: scale(1.2) rotate(-3deg);
+  color: #c0392b;
 }
 
 main {
